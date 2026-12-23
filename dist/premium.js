@@ -66,12 +66,130 @@
     if (type === 'music') motif = rosette(160,89,42) + `<g fill="none" stroke="${line}" stroke-width="2"><path d="M91 112V52l26-8v48m-26-31 26-8M208 100V42l24-7v46m-24-31 24-7"/><ellipse cx="85" cy="116" rx="7" ry="4"/><ellipse cx="111" cy="96" rx="7" ry="4"/><ellipse cx="202" cy="104" rx="7" ry="4"/><ellipse cx="226" cy="85" rx="7" ry="4"/></g>`;
     if (type === 'nikah') motif = arch(96,20,128,135)+arch(108,31,104,124)+rosette(160,88,26);
     if (type === 'reception') motif = `<g fill="none" stroke="${line}" stroke-width="2"><path d="M160 0v34m-40 18q40 36 80 0m-58-15q18 20 36 0m-62 15h88M124 55v20m18-12v23m18-19v25m18-29v23m18-31v20"/></g>` + rosette(160,122,22);
-    return `<svg class="event-art" viewBox="0 0 320 178" role="img" aria-label="" aria-hidden="true"><defs>
+    return `<svg class="event-art" viewBox="0 0 320 178" preserveAspectRatio="none" role="img" aria-label="" aria-hidden="true"><defs>
       <linearGradient id="${id}" x2="1" y2="1"><stop stop-color="${palette[0]}"/><stop offset=".55" stop-color="${palette[1]}"/><stop offset="1" stop-color="${palette[0]}"/></linearGradient>
       <pattern id="${id}p" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M9 0 18 9 9 18 0 9Z" fill="none" stroke="${line}" stroke-width=".5"/></pattern>
       </defs><rect width="320" height="178" fill="url(#${id})"/><rect width="320" height="178" fill="url(#${id}p)" opacity=".26"/>
       <path d="M10 168V26Q10 10 26 10H294q16 0 16 16v142Z" fill="none" stroke="${line}" opacity=".75"/>
       ${motif}</svg>`;
+  }
+  // Vertical page movement drives the carousel while its content fits on screen.
+  // Native horizontal scrolling and controls remain available.
+  function scrollCarousel(host, stage, track, slides) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const clamp = n => Math.max(0, Math.min(1, n));
+    let enabled = false, visible = false, frame = 0, settleTimer = 0;
+    let manual = false, pressed = false, anchor = null, lastPaint = -Infinity;
+    const light = matchMedia('(pointer: coarse), (max-width: 600px)');
+    const progress = () => {
+      const top = parseFloat(host.style.getPropertyValue('--carousel-top')) || 0;
+      const rect = host.getBoundingClientRect();
+      return clamp((top - rect.top - host.clientTop) /
+        Math.max(1, host.clientHeight - stage.offsetHeight));
+    };
+    function position() {
+      const first = slides[0].offsetLeft;
+      const last = slides[slides.length - 1].offsetLeft;
+      return Math.max(0, Math.min(1, (track.scrollLeft - first +
+        (track.clientWidth - slides[0].offsetWidth) / 2) / Math.max(1, last - first)));
+    }
+    function draw(time) {
+      frame = 0;
+      if (!enabled || !visible || manual) return;
+      if (light.matches && time - lastPaint < 32) {
+        frame = requestAnimationFrame(draw); return;
+      }
+      lastPaint = time;
+      const p = progress();
+      let fraction = p;
+      if (anchor) {
+        fraction = p < anchor.p
+          ? (anchor.p ? anchor.f * p / anchor.p : anchor.f)
+          : anchor.f + (1 - anchor.f) * (p - anchor.p) / Math.max(.0001, 1 - anchor.p);
+      }
+      const first = slides[0].offsetLeft;
+      const distance = slides[slides.length - 1].offsetLeft - first;
+      track.scrollLeft = first - (track.clientWidth - slides[0].offsetWidth) / 2 + clamp(fraction) * distance;
+    }
+    function schedule() {
+      if (enabled && visible && !manual && !frame) frame = requestAnimationFrame(draw);
+    }
+    function settle() {
+      clearTimeout(settleTimer);
+      if (pressed) return;
+      settleTimer = setTimeout(() => {
+        if (!enabled) return;
+        anchor = {p: progress(), f: position()};
+        manual = false;
+      }, 180);
+    }
+    function startManual() {
+      if (!enabled) return;
+      manual = true;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      clearTimeout(settleTimer);
+    }
+    track.addEventListener('pointerdown', () => { pressed = true; startManual(); }, {passive:true});
+    function release() {
+      if (!pressed) return;
+      pressed = false; settle();
+    }
+    window.addEventListener('pointerup', release, {passive:true});
+    window.addEventListener('pointercancel', release, {passive:true});
+    track.addEventListener('scroll', () => { if (manual) settle(); }, {passive:true});
+    track.addEventListener('wheel', e => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+        startManual(); settle();
+      }
+    }, {passive:true});
+    function configure() {
+      const height = stage.getBoundingClientRect().height;
+      const viewport = window.innerHeight;
+      const fits = height > 0 && height + 64 <= viewport && track.clientWidth > 0;
+      const next = !reduced.matches && fits && slides.length > 1;
+      if (!next) {
+        enabled = false; manual = false; pressed = false; anchor = null;
+        clearTimeout(settleTimer);
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        host.classList.remove('is-scroll-linked');
+        return;
+      }
+      const top = Math.max(48, (viewport - height) / 2);
+      const distance = (slides.length - 1) * Math.max(170, Math.min(340, viewport * .38));
+      host.style.setProperty('--carousel-top', Math.round(top) + 'px');
+      host.style.setProperty('--carousel-stage-height', Math.ceil(height) + 'px');
+      host.style.setProperty('--carousel-distance', Math.round(distance) + 'px');
+      host.classList.add('is-scroll-linked');
+      enabled = true;
+      schedule();
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+      else {
+        anchor = null; manual = false; pressed = false;
+        clearTimeout(settleTimer);
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+      }
+    }, {rootMargin:'80px 0px'});
+    observer.observe(host);
+    if ('ResizeObserver' in window) {
+      const resize = new ResizeObserver(configure);
+      resize.observe(stage); resize.observe(track);
+    }
+    window.addEventListener('resize', configure, {passive:true});
+    window.addEventListener('scroll', schedule, {passive:true});
+    reduced.addEventListener('change', configure);
+    configure();
+    return {manualTo(i) {
+      if (!enabled) return;
+      startManual();
+      anchor = {p:progress(), f:i / (slides.length - 1)};
+      settle();
+    }};
   }
   function carousel(host, cards, renderCard) {
     const track = document.createElement('div');
@@ -85,7 +203,7 @@
       const el = document.createElement('article'); el.className = 'premium-card';
       el.innerHTML = renderCard(card,i); track.append(el); return el;
     });
-    let current = 0, frame = 0;
+    let current = 0, frame = 0, scrollLink;
     const dotButtons = cards.map((_,i) => {
       const button = document.createElement('button'); button.type = 'button';
       button.onclick = () => go(i); dots.append(button); return button;
@@ -102,6 +220,7 @@
     }
     function go(i) {
       i = (i + slides.length) % slides.length;
+      scrollLink?.manualTo(i);
       const el = slides[i], left = el.offsetLeft - (track.clientWidth - el.offsetWidth)/2;
       track.scrollTo({left, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
       update(i);
@@ -126,6 +245,13 @@
     });
     prev.onclick = () => go(current-1); next.onclick = () => go(current+1);
     controls.append(prev,dots,next); host.append(track,controls); update(0);
+    const stage = document.createElement('div');
+    stage.className = 'scroll-carousel-stage';
+    while (host.firstChild) stage.append(host.firstChild);
+    host.append(stage); host.classList.add('scroll-carousel');
+    if ('IntersectionObserver' in window && 'matchMedia' in window) {
+      scrollLink = scrollCarousel(host, stage, track, slides);
+    }
     return {refresh() {
       slides.forEach((el,i) => {el.innerHTML = renderCard(cards[i],i);});
       update(current);
@@ -133,8 +259,9 @@
   }
   let eventCarousel, storyCarousel;
   function header(host, html) {
-    host.querySelectorAll(':scope > .section-eyebrow, :scope > h2, :scope > .section-note').forEach(el => el.remove());
-    host.insertAdjacentHTML('afterbegin', html);
+    const target = host.querySelector(':scope > .scroll-carousel-stage') || host;
+    target.querySelectorAll(':scope > .section-eyebrow, :scope > h2, :scope > .section-note').forEach(el => el.remove());
+    target.insertAdjacentHTML('afterbegin', html);
   }
   function headings() {
     header($('#festivities'), `<small class="section-eyebrow">${label('festivities')}</small><h2 id="festivitiesTitle">${label('schedule')}</h2><p class="section-note">${label('sample')}</p>`);

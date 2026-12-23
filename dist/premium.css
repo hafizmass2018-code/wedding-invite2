@@ -189,3 +189,56 @@ article.revealed .scratch h1 { animation: names-appear .9s steps(16,end) both; }
   .book-front, .invitation-book, .premium-card, .scroll-parchment, article.revealed .scratch h1 { animation: none !important; transition: none !important; }
   .intro-opening .book-front { transform: none; }
 }
+
+
+/* Scroll-linked galleries use native page scrolling. On short screens and with
+   reduced motion, the regular swipeable carousel remains in place. */
+#details .premium-section.scroll-carousel { padding-block: 0; }
+.scroll-carousel-stage { display: flow-root; padding-block: clamp(20px, 4svh, 38px); }
+#details .premium-section.scroll-carousel.is-scroll-linked {
+  height: calc(var(--carousel-stage-height) + var(--carousel-distance) + 2px);
+}
+.is-scroll-linked > .scroll-carousel-stage {
+  position: sticky;
+  top: var(--carousel-top, 48px);
+}
+.is-scroll-linked .premium-track { scroll-snap-type: none; scroll-behavior: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-carousel-stage { position: static !important; }
+  .premium-card { transition: none; }
+}
+
+/* Keep the complete card and its controls in view during the scroll sequence. */
+#details .scroll-carousel-stage > h2 {
+  font-size: clamp(30px, 5.6svh, 46px);
+  line-height: 1.1;
+  margin: 6px auto;
+}
+#details .scroll-carousel .section-note {
+  font-size: clamp(12px, 2svh, 14px);
+  margin: 0 auto 10px;
+}
+#details .scroll-carousel .event-copy h3 {
+  font-size: clamp(26px, 5svh, 40px);
+  padding: 0;
+}
+#details .scroll-carousel .event-copy { padding: 10px 12px 14px; }
+#details .scroll-carousel .event-copy p { margin: 3px auto; }
+#details .scroll-carousel .event-art { max-height: 19svh; }
+#details .scroll-carousel .story-card img {
+  height: min(39svh, 360px);
+  aspect-ratio: auto;
+}
+
+/* Carousel articles do not use the invitation card aspect ratio. */
+#details .scroll-carousel .premium-card { aspect-ratio: auto; }
+
+@media (max-width: 400px) and (max-height: 700px) {
+  .scroll-carousel-stage { padding-block: 8px; }
+  #details .scroll-carousel-stage > h2 { font-size: 27px; margin-block: 4px; }
+  #details .scroll-carousel .section-note { line-height: 1.35; margin-bottom: 6px; }
+  #details .scroll-carousel .premium-track { padding-block: 4px; }
+  #details .scroll-carousel .premium-controls { margin-top: 8px; }
+  #details .scroll-carousel .event-art { max-height: 15svh; }
+  #details .scroll-carousel .story-card img { height: 32svh; }
+}
