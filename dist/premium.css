@@ -1,0 +1,191 @@
+/* The invitation cover and floral set are composed as real, separate layers. */
+#garden, .intro-active #heartIntro::before {
+  background: #f3e2cb url(wedding-florals.webp) center / cover no-repeat;
+}
+#garden::before {
+  inset: 0; width: auto; height: auto; transform: none; opacity: 1;
+  background: #f3e2cb url(wedding-florals.webp) center / cover no-repeat;
+}
+@media (min-width: 701px) and (orientation: landscape) {
+  #garden, #garden::before, .intro-active #heartIntro::before {
+    background-image: url(wedding-florals-wide.webp);
+  }
+}
+.intro-active #heartIntro { padding: max(22px, env(safe-area-inset-top)) 16px max(38px, env(safe-area-inset-bottom)); }
+.intro-active #heartIntro::before { transition: opacity .85s ease; }
+.intro-content { gap: 0; }
+.intro-kicker { color: #6c4825; text-shadow: 0 1px 8px #fff5e7; }
+.intro-prompt { color: #59301e; text-shadow: 0 1px 8px #fff5e7; }
+.intro-heart.invitation-book {
+  width: min(69vw, 350px, 43svh);
+  aspect-ratio: 5 / 7;
+  margin: 18px auto 10px;
+  perspective: 1400px;
+  animation: book-arrive .8s cubic-bezier(.2,.75,.25,1) both;
+  transform-style: preserve-3d;
+}
+.book-body, .book-front, .book-page, .book-face {
+  position: absolute; inset: 0; display: block; border-radius: 3px 6px 6px 3px;
+}
+.book-body {
+  background: #551226;
+  box-shadow: 2px 3px 0 #47101b, 4px 5px 0 #b8874f, 7px 8px 0 #6c2630,
+    12px 16px 0 -5px #bc925e, 0 24px 42px #48201655;
+}
+.book-page {
+  inset: 4px 2px 4px 7px;
+  background: repeating-linear-gradient(0deg,#d4b887 0 1px,#f7e9cc 1px 3px);
+  border: 1px solid #bd9457;
+}
+.book-page::after {
+  content: ""; position: absolute; inset: 3px 5px 3px 2px;
+  background: #fff4de; border: 1px solid #c69a58;
+  box-shadow: inset 0 0 12px #ad784f55;
+}
+.book-front {
+  background: #5d1024 url(velvet-cover.webp) center / 100% 100% no-repeat;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  border: 1px solid #a77945;
+  box-shadow: inset 5px 0 9px #29071588;
+  transition: transform 1.15s cubic-bezier(.45,0,.18,1);
+}
+.book-face {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 6%; padding: 18% 13%; color: #f4d99e; text-shadow: 0 2px 4px #360916;
+}
+.book-medallion { display: block; width: 36%; aspect-ratio: 1; position: relative; }
+.book-heart { display: block; width: 100%; height: 100%; object-fit: contain; }
+.book-medallion .heart-fallback { inset: 0; width: 100%; height: 100%; }
+.heart-image-loading .book-heart, .heart-image-fallback .book-heart { visibility: hidden; }
+.heart-image-loading .book-medallion .heart-fallback,
+.heart-image-fallback .book-medallion .heart-fallback { display: block; }
+.book-title { font: 400 clamp(23px, 5.4vw, 42px)/1.1 S, C, serif; }
+.book-caption { font: 600 clamp(8px, 1.7vw, 11px)/1.4 Arial,sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+.intro-opening .book-front { transform: rotateY(-112deg); }
+.intro-opening .book-page { box-shadow: 0 0 30px #d49c4e88; }
+.intro-opening .invitation-book { animation: book-lift 1.35s ease both; }
+@keyframes book-arrive { from { opacity: 0; transform: translateY(10px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes book-lift { 0% { transform: none; } 55% { transform: translateY(-5px) rotateZ(-1deg); } 100% { transform: none; } }
+
+/* The portrait is clipped and softly washed inside the card's gold arch in art.js. */
+
+#details .premium-section {
+  margin: 48px auto; padding: clamp(26px,6vw,56px) clamp(12px,3vw,28px);
+  color: #542034; background: linear-gradient(145deg,#fff8edee,#f8e8d0f5);
+  border: 1px solid #caa36a; border-radius: 12px;
+  box-shadow: 0 12px 34px #4d25191c;
+}
+.premium-section:empty { display: none; }
+.premium-section .section-eyebrow {
+  display: block; color: #795026; font: 600 11px/1.5 Arial,sans-serif;
+  text-transform: uppercase; letter-spacing: .21em;
+}
+.premium-section h2 { margin: 10px auto 8px; }
+.premium-section .section-note {
+  color: #704b43; font: 14px/1.55 Arial,sans-serif; max-width: 42ch; margin: 0 auto 20px;
+}
+.premium-track {
+  position: relative; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain; scrollbar-width: none; padding: 10px 12%;
+  scroll-padding-inline: 12%; -webkit-overflow-scrolling: touch;
+}
+.premium-track::-webkit-scrollbar { display: none; }
+.premium-card {
+  flex: 0 0 100%; min-width: 0; scroll-snap-align: center; scroll-snap-stop: always;
+  border: 1px solid #c39b60; border-radius: 100px 100px 12px 12px / 44px 44px 12px 12px;
+  overflow: hidden; background: #fff9ee; box-shadow: 0 7px 15px #522b1620;
+  transition: opacity .25s ease, transform .25s ease; opacity: .72; transform: scale(.97);
+}
+.premium-card[aria-current="true"] { opacity: 1; transform: none; }
+.event-art { display: block; width: 100%; height: auto; aspect-ratio: 1.8; }
+.event-copy { padding: 14px 12px 20px; }
+.event-copy h3 { font: 400 clamp(27px,5vw,40px)/1.15 C,T,serif; padding: 0; color: #682039; }
+.event-copy p { margin: 5px auto; font: 15px/1.45 Arial,T,sans-serif; color: #64443c; }
+.event-dress { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font: 600 12px/1.4 Arial,T,sans-serif; color: #68402b; }
+.event-dress::before { content: ""; width: 15px; height: 15px; background: var(--swatch); border: 1px solid #895d44; border-radius: 50%; }
+.premium-controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 14px; }
+.premium-controls button {
+  min-width: 42px; min-height: 42px; border: 1px solid #ba935c; border-radius: 50%;
+  color: #62223a; background: #fff6e5; font: 600 19px/1 Arial,sans-serif;
+}
+.premium-dots { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.premium-dots button { border: 0; min-width: 24px; min-height: 40px; background: transparent; position: relative; }
+.premium-dots button::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #b89b77; left: 50%; top: 50%; transform: translate(-50%,-50%); }
+.premium-dots button[aria-current="true"]::after { background: #70233a; width: 10px; height: 10px; }
+.story-card { position: relative; padding: 7px; background: #fff6e5; border-radius: 100px 100px 9px 9px / 45px 45px 9px 9px; }
+.story-card img { display: block; width: 100%; aspect-ratio: 4 / 4.5; object-fit: cover; object-position: center 32%; border-radius: 95px 95px 3px 3px / 40px 40px 3px 3px; }
+.story-card figcaption { padding: 10px 4px 6px; color: #633043; font: 400 21px/1.25 C,T,serif; }
+.story-card figure { margin: 0; }
+.first-family { font-size: .83em; line-height: 1.35; }
+article.revealed .scratch h1 { animation: names-appear .9s steps(16,end) both; }
+@keyframes names-appear {
+  from { clip-path: inset(0 100% 0 0); opacity: .6; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+#details .reception-card {
+  position: relative; isolation: isolate; color: #f6dfae; border-radius: 120px 120px 12px 12px / 48px 48px 12px 12px;
+  padding: 36px 18px; overflow: hidden; border: 1px solid #c0995f;
+  background: #59152a url(velvet-cover.webp) center / 100% 100%;
+}
+#details section.reception-card {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  aspect-ratio: 5 / 7; padding: 16% 13%;
+}
+.reception-card h2, .reception-card p { color: #fff0cb; text-shadow: 0 1px 6px #320a18; }
+.reception-card .section-eyebrow { color: #f1d39c; }
+.reception-card p { font: 16px/1.6 Arial,T,sans-serif; margin: 5px auto; }
+.reception-card p:last-child { font-size: 12px; line-height: 1.45; opacity: .85; }
+.date.has-scroll:not(.scratch-mode) .scratch, .date.has-scroll:not(.scratch-mode) #skipDate,
+.date.scratch-mode .date-scroll-ui { display: none; }
+.date-scroll-ui { max-width: 340px; margin: 22px auto; }
+.scroll-parchment {
+  position: relative; min-height: 178px; overflow: hidden; padding: 23px 14px;
+  border: 1px solid #c89651; border-radius: 5px 5px 16px 16px;
+  background: linear-gradient(90deg,#d4a767,#fff1ce 9%,#f4d8a5 50%,#fff0ca 90%,#c99a57);
+  color: #66243a; box-shadow: 0 7px 15px #32110838, inset 0 0 13px #a06b3655;
+}
+.scroll-parchment::before, .scroll-parchment::after {
+  content: ""; position: absolute; left: 0; right: 0; height: 10px;
+  background: linear-gradient(#a97031,#ffdc91,#a66c29); border-radius: 5px;
+}
+.scroll-parchment::before { top: 0; } .scroll-parchment::after { bottom: 0; }
+.scroll-date { font: 400 clamp(23px,5vw,35px)/1.25 C,T,serif; margin: 14px auto; }
+.date-scroll-ui:not(.unrolled) .scroll-date { visibility: hidden; }
+.date-scroll-ui:not(.unrolled) .scroll-parchment {
+  background: linear-gradient(#bd8744,#f9dc9d 35%,#b9823d 67%,#edc47f);
+}
+.date-scroll-ui:not(.unrolled) .scroll-parchment {
+  transform: translateY(var(--pull, 0px)); transition: transform .2s ease;
+}
+.date-scroll-ui.unrolled .scroll-parchment { animation: parchment-unroll .65s ease-out both; }
+@keyframes parchment-unroll {
+  from { clip-path: inset(0 0 78% 0); opacity: .75; }
+  to { clip-path: inset(0); opacity: 1; }
+}
+.scroll-pull {
+  display: inline-flex; align-items: center; flex-direction: column; margin: 6px auto 0;
+  min-height: 58px; min-width: 54px; color: #ffe2a3; touch-action: none; cursor: grab;
+  font: 600 11px/1.4 Arial,T,sans-serif;
+}
+.scroll-pull::before { content: ""; width: 2px; height: 17px; background: #d4a455; }
+.scroll-pull::after { content: ""; width: 13px; height: 15px; background: linear-gradient(90deg,#a96c29,#ffe0a0,#ad742e); border-radius: 7px 7px 3px 3px; }
+.scroll-switch { font: 500 13px/1.4 Arial,T,sans-serif; text-decoration: underline; text-underline-offset: 4px; min-height: 40px; }
+.date-scroll-ui.unrolled .scroll-pull, .date-scroll-ui.unrolled .scroll-switch { display: none; }
+#musicToggle { min-width: 38px; min-height: 36px; padding: 4px 9px; border: 1px solid #a47b48; border-radius: 24px; background: #fff4df; color: #682039; font: 600 12px/1 Arial,sans-serif; }
+#copyLocation { margin: 8px auto; min-height: 42px; font: 600 13px/1.4 Arial,T,sans-serif; color: #6a273a; text-decoration: underline; text-underline-offset: 4px; }
+#locationStatus { min-height: 1.3em; font: 13px/1.4 Arial,T,sans-serif; }
+@media (min-width: 620px) {
+  .premium-track { padding-inline: 22%; scroll-padding-inline: 22%; }
+}
+@media (max-width: 380px) {
+  .intro-heart.invitation-book { width: min(70vw, 42svh); }
+  .topControls { gap: 4px; }
+  #musicToggle { padding-inline: 6px; min-width: 30px; }
+  .premium-track { padding-inline: 7%; scroll-padding-inline: 7%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-front, .invitation-book, .premium-card, .scroll-parchment, article.revealed .scratch h1 { animation: none !important; transition: none !important; }
+  .intro-opening .book-front { transform: none; }
+}
