@@ -1,0 +1,15 @@
+{
+  "name": "ayaan-zoya-nikah-invitation",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "node scripts/build-contact.mjs && node scripts/check.mjs",
+    "test": "node scripts/check.mjs",
+    "test:browser": "node scripts/check-journey-browser.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

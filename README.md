@@ -1,0 +1,54 @@
+# Ayaan & Zoya Nikah Invitation
+
+A responsive, static wedding invitation with a velvet book opening, a sealed gift, scratch-to-reveal names, a pull-to-reveal date, illustrated festivities, a four-photo story, reception, cinematic scroll scenes, an English and Tamil wedding poem, countdown, map, calendar and downloadable cards.
+
+Tap the book to open it, then tap the gift seal to play the envelope animation and reveal the first scratch card. Both screens wait for a tap. Reduced-motion mode keeps the same steps without the opening animations. Skip intro goes directly to the sealed gift. The date can be revealed by tapping or pulling the tassel, or by switching to the scratch card.
+
+The additional festivities and reception times, dress codes and venue details are illustrative. Edit the `events` and `story` lists in `dist/premium.js` to replace them with confirmed details. The Nikah date, time and city come from `eventInfo` in `dist/invite.js`. The portraits are fictional sample artwork. Replace the story image files with approved photos before using the invitation for a real couple. The music toggle controls an original synthesized instrumental that begins after the book is tapped.
+
+## Run locally
+
+Install Node.js 20 or later, then run
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://127.0.0.1:5173. Use `PORT=3000 npm run dev` for a different port. No API keys or paid services are required.
+
+## Gallery contact
+
+The public Wedding Gift Gallery phone number is generated from
+`WEDDING_GIFT_GALLERY_PHONE` in the environment or the matching labelled line in
+the local `.env` file when running `npm run build`. Only the public phone
+number is written to `dist/contact-data.js`. Deployments without an environment
+override use that checked-in public number. Keep `.env` private.
+
+## Deploy to Vercel
+
+1. Extract this ZIP and upload the project folder to a Git repository.
+2. Import the repository into Vercel.
+3. The included `vercel.json` sets the build command to `npm run build` and output directory to `dist`. Deploy.
+
+You can also deploy the extracted folder with the Vercel CLI from its root using `npx vercel`.
+
+## Replace the sample portrait
+
+Replace `dist/couple-portrait.webp` with your own image using the same filename. A landscape 3:2 image with both faces near the center works best. The included image is an AI-generated fictional sample. Obtain permission before using a real couple's photo.
+
+## Edit invitation details
+
+- `dist/invite.js` contains the event dates, location and English/Tamil text.
+- `dist/index.html` contains the page structure and some hard-coded couple names.
+- Search the project for `Ayaan` and `Zoya` to update all names, including downloadable cards and sharing text. Family names appear in `dist/invite.js` and `dist/index.html`.
+- `dist/portrait.css` and `dist/portrait.js` control the portrait frame and scroll animation. Reduced-motion preferences are respected.
+- `dist/countdown.js`, `dist/cinema.js` and `dist/signature.js` contain the countdown, invitation film and printable card logic.
+
+Run `npm test` to check JavaScript syntax and required assets. The project has no runtime dependencies. Font licenses are in `dist/*.txt`.
+
+Run `npm run test:browser` to verify the manual opening steps, seal proportions, scratch reveals, responsive layouts and reduced-motion flow. The test uses Edge or Chrome. Set `CHROME_PATH` to the browser executable if needed.
+
+## Edit the wedding poem
+
+The four verses and their English/Tamil versions are in dist/illumination.js. The arch and verse layout are styled in dist/reading-scroll.css.
