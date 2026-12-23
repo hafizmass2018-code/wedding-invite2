@@ -189,6 +189,25 @@ try {
     assert.equal(await evaluate(`document.querySelector('.date canvas').done && !document.querySelector('#counter').hidden`), true);
     assert.equal(await evaluate(`document.querySelectorAll('#festivities .premium-card').length === 6 &&
       document.querySelectorAll('#ourStory .premium-card').length === 4`), true, 'Editorial chapters present');
+    if (width === 320 || width === 390 || width === 1440) {
+      for (const selector of ['#festivities', '#ourStory']) {
+        assert.equal(await evaluate("document.querySelector('" + selector + "').classList.contains('is-scroll-linked')"),
+          true, selector + ' scroll linking at ' + width);
+        const move = progress => evaluate("(() => { const h=document.querySelector('" + selector +
+          "'); const top=h.getBoundingClientRect().top+scrollY-parseFloat(h.style.getPropertyValue('--carousel-top'));" +
+          "const range=h.clientHeight-h.querySelector('.scroll-carousel-stage').offsetHeight;" +
+          "scrollTo({top:top+range*" + progress + ",behavior:'instant'}); })()");
+        const left = () => evaluate("Math.round(document.querySelector('" + selector + " .premium-track').scrollLeft)");
+        await move(.15);
+        await until(async () => (await left()) > 0, selector + ' initial scroll');
+        const first = await left();
+        await move(.8);
+        await until(async () => (await left()) > first + 30, selector + ' forward scroll');
+        const last = await left();
+        await move(.25);
+        await until(async () => (await left()) < last - 30, selector + ' reverse scroll');
+      }
+    }
     await evaluate(`document.querySelector('#festivities .premium-controls > button:last-child').click()`);
     await until(() => evaluate(`document.querySelectorAll('#festivities .premium-card')[1].getAttribute('aria-current') === 'true'`), 'event carousel next');
     await evaluate(`document.querySelector('#ourStory .premium-controls > button:last-child').click()`);
@@ -238,6 +257,7 @@ try {
   await evaluate(`document.querySelector('#env').click()`);
   assert.equal(await evaluate(`!document.documentElement.classList.contains('intro-active') && !document.querySelector('#invitation').hidden`),true);
   await evaluate(`document.querySelector('#skip').click()`);
+  assert.equal(await evaluate(`!document.querySelector('.is-scroll-linked')`), true, 'Reduced motion uses manual carousels');
   await evaluate(`document.querySelector('.scroll-pull').click()`);
   assert.equal(await evaluate(`document.querySelector('.date-scroll-ui').classList.contains('unrolled') &&
     document.querySelector('.date canvas').done && !document.querySelector('#counter').hidden`),true,'Tassel reveals date');
