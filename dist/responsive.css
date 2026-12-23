@@ -11,7 +11,7 @@ button:focus-visible, a:focus-visible { outline-offset: 4px; }
 #stage:not(.opening) #seal img,
 #stage:not(.opening) #env:hover #seal img { transform: none; transition: none; }
 #stage:not(.opening) #seal:after { display: none; }
-#staticFallback { grid-area: 1 / 1; padding: 24px; text-align: center; color: #59182a; }
+#staticFallback { grid-area: 1 / 1; padding: 24px; text-align: center; color: #16325b; }
 
 #ending .credit {
   margin: 32px auto 0;

@@ -5,7 +5,7 @@
 @keyframes engraveIn{from{opacity:0;transform:scale(.93) rotate(-7deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 #stage.opening .engraving,#stage:has(#invitation:not([hidden])) .engraving{opacity:0;transform:translate(-50%,-50%) scale(1.12)}
 #wrap,#invitation{z-index:2}
-.imprint{position:absolute;left:26px;top:22px;z-index:3;display:flex;flex-direction:column;align-items:center;color:#651a2b;pointer-events:none;text-shadow:0 1px 8px #fff2d9;transition:opacity .35s}
+.imprint{position:absolute;left:26px;top:22px;z-index:3;display:flex;flex-direction:column;align-items:center;color:#183867;pointer-events:none;text-shadow:0 1px 8px #fff2d9;transition:opacity .35s}
 .monogram{font:32px/1 S,serif;display:block}
 .monogram span{font:italic 15px C,serif;color:#98672c;margin:0 2px}
 .imprint small{font:600 9px/1.6 Arial,sans-serif;letter-spacing:.24em;color:#6e3c23;margin-top:4px}
@@ -14,7 +14,7 @@
 .readingIntro{max-width:500px;margin:0 auto 20px}
 .readingIntro small,.reflection small{letter-spacing:.24em;color:#e7c58a}
 .readingIntro p{font-size:22px;line-height:1.4;color:#f4e1c8;margin:12px auto}
-.archScene{width:min(100%,440px);aspect-ratio:2/3;position:relative;margin:24px auto 0;transform-style:preserve-3d;transform:perspective(1200px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg));transition:transform .55s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 22px 22px #19030a65);touch-action:pan-y;outline-offset:8px}
+.archScene{width:min(100%,440px);aspect-ratio:2/3;position:relative;margin:24px auto 0;transform-style:preserve-3d;transform:perspective(1200px) rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg));transition:transform .55s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 22px 22px #020c1a65);touch-action:pan-y;outline-offset:8px}
 .archArt,.archLight{position:absolute;inset:0;pointer-events:none}
 .archArt{background:url(arch.webp) center/100% 100% no-repeat}
 .archLight{background:radial-gradient(ellipse at var(--light,50%) 30%,#ffe5a52e,transparent 48%);mix-blend-mode:screen;mask: url(arch.webp) center/100% 100% no-repeat}
@@ -26,7 +26,7 @@
 :lang(ta) .readingTranslation{font:16px/1.75 T,sans-serif}
 .readingControls{display:flex;align-items:center;justify-content:center;gap:16px;margin:22px auto 6px}
 .readingControls>button{display:grid;place-items:center;border:1px solid #dbb77e9c;border-radius:50%;width:44px;height:44px;color:#f2d098;transition:.25s}
-.readingControls>button:hover{background:#f2d098;color:#581728}
+.readingControls>button:hover{background:#f2d098;color:#15315a}
 .readingControls svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 #readingDots{display:flex;align-items:center;gap:5px}
 .readingDot{width:24px;height:34px;position:relative}

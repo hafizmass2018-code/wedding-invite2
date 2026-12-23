@@ -1,7 +1,7 @@
 .demoNotice{
  position:absolute;top:20px;left:50%;transform:translateX(-50%);z-index:3;
  padding:5px 11px;border:1px solid #a4783c80;border-radius:20px;
- background:#fff4dfcf;color:#6d3529;font:600 11px/1.4 Arial,T,sans-serif;
+ background:#fff4dfcf;color:#27446f;font:600 11px/1.4 Arial,T,sans-serif;
  letter-spacing:.08em;pointer-events:none;white-space:nowrap
 }
 .demoFooter{font:13px/1.5 Arial,T,sans-serif;color:#edce99;margin:12px auto}

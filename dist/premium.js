@@ -44,7 +44,7 @@
     {type:'family', name:['Family gathering','குடும்பச் சந்திப்பு'], offset:-1, time:['7:00 PM IST','இரவு 7:00'], dress:['Pastels','மென்மையான நிறங்கள்'], color:'#c39bb8'},
     {type:'music', name:['Sangeet','சங்கீத்'], offset:-1, time:['8:30 PM IST','இரவு 8:30'], dress:['Jewel tones','பளிச்சென்ற நிறங்கள்'], color:'#815693'},
     {type:'nikah', name:['Nikah','நிக்காஹ்'], offset:0, time:null, dress:['Ivory & gold','ஐவரி மற்றும் தங்கம்'], color:'#d3b67c'},
-    {type:'reception', name:['Reception','வரவேற்பு'], offset:0, time:['8:30 PM IST','இரவு 8:30'], dress:['Festive wine & gold','ஒயின் மற்றும் தங்க நிறம்'], color:'#792944'}
+    {type:'reception', name:['Reception','வரவேற்பு'], offset:0, time:['8:30 PM IST','இரவு 8:30'], dress:['Sapphire blue & gold','நீலம் மற்றும் தங்க நிறம்'], color:'#27497b'}
   ];
   const story = [
     ['story-1.webp',['In the courtyard','முற்றத்தில்']],
@@ -55,7 +55,7 @@
   function art(type, index) {
     const id = 'eventArt' + index;
     const palette = {haldi:['#936020','#e7ae39'],mehendi:['#244b3b','#7b9b63'],
-      family:['#60405d','#c18a9d'],music:['#432657','#9c71b4'],nikah:['#542039','#b66e75'],reception:['#43182c','#9b4861']}[type];
+      family:['#60405d','#89a0c2'],music:['#432657','#9c71b4'],nikah:['#1f3555','#6c8ab8'],reception:['#172944','#46699d']}[type];
     const line = '#f2d391';
     const rosette = (x,y,r) => `<g transform="translate(${x} ${y})" fill="none" stroke="${line}" stroke-width="1.15">${Array.from({length:12},(_,i)=>`<ellipse cy="${-r*.5}" rx="${r*.16}" ry="${r*.5}" transform="rotate(${i*30})"/>`).join('')}<circle r="${r*.2}"/></g>`;
     const arch = (x,y,w,h) => `<path d="M${x} ${y+h}V${y+h*.38}Q${x} ${y+h*.15} ${x+w/2} ${y}Q${x+w} ${y+h*.15} ${x+w} ${y+h*.38}V${y+h}Z" fill="none" stroke="${line}" stroke-width="2"/>`;

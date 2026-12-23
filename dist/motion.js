@@ -8,7 +8,7 @@ flap.insertAdjacentHTML('beforeend','<span aria-hidden="true" class="lining">'+s
 <g transform="translate(43 43) scale(.36)" opacity=".48">${filigree}</g>
 <path d="M0 43L43 0L86 43L43 86Z" fill="none" stroke="#d7ae78" opacity=".55"/>
 </pattern></defs>
-<path d="M0 0H500L261 354Q250 370 239 354Z" fill="#5c1125"/>
+<path d="M0 0H500L261 354Q250 370 239 354Z" fill="#0f2f5e"/>
 <path d="M0 0H500L261 354Q250 370 239 354Z" fill="url(#liningGold)" stroke="#dbad70" stroke-width="2"/>
 <path d="M20 9H480L250 342Z" fill="none" stroke="#dbad70"/>`)+'</span>')
 // One coordinate system for the pocket, hinge and card.

@@ -1,6 +1,6 @@
 /* Scroll-scrubbed stationery scene. The viewport sticks while the page moves. */
-#cinema{position:relative;height:310svh;background:#350b17;color:#fff0d1;isolation:isolate;overflow:clip;overflow-anchor:none}
-.cineViewport{position:sticky;top:0;height:100svh;min-height:440px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 42%,#79233a 0%,#4d1023 40%,#2a0913 82%)}
+#cinema{position:relative;height:310svh;background:#0a1c36;color:#fff0d1;isolation:isolate;overflow:clip;overflow-anchor:none}
+.cineViewport{position:sticky;top:0;height:100svh;min-height:440px;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 70% 42%,#21457b 0%,#0e284f 40%,#08162b 82%)}
 .cineAtmos{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--glow-x,70%) var(--glow-y,40%),#f5b76d25,transparent 37%),url(grain.svg);opacity:.65;z-index:-1}
 .cineViewport:after{content:'';position:absolute;inset:15px;pointer-events:none;border:1px solid #d6a56e35;border-radius:3px;z-index:0}
 .cineCopy{position:absolute;z-index:3;left:max(6vw,calc((100vw - 1320px)/2));top:50%;width:min(34vw,450px);transform:translateY(-50%);text-align:left}
@@ -21,16 +21,16 @@
 .cineBay{position:absolute;left:43%;width:55%;height:100%;top:0;display:grid;place-items:center;perspective:1400px;perspective-origin:50% 45%;pointer-events:none}
 .cineRig{position:relative;width:min(31vw,400px,49svh);aspect-ratio:500/680;transform-style:preserve-3d;will-change:transform;z-index:2}
 .cineLayer{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.cineBack,.cinePocket,.cineFlap{background-image:url(grain.svg),linear-gradient(130deg,#8f2940 0%,#631528 37%,#430d1c 74%,#76223a);background-blend-mode:soft-light,normal}
-.cineBack{border:1px solid #bd8056;box-shadow:3px 6px 0 #390a17,8px 16px 28px #19051099}
+.cineBack,.cinePocket,.cineFlap{background-image:url(grain.svg),linear-gradient(130deg,#265192 0%,#133465 37%,#0c2244 74%,#204378);background-blend-mode:soft-light,normal}
+.cineBack{border:1px solid #bd8056;box-shadow:3px 6px 0 #091d3a,8px 16px 28px #050d1a99}
 .cinePocket{clip-path:polygon(0 0,50% 51%,100% 0,100% 100%,0 100%);border:1px solid #be845b}
 .cinePocket:before,.cineFlap:before{content:'';position:absolute;inset:3%;border:1px solid #d7ab72a6;pointer-events:none}
 .cinePocket:after{content:'✧';position:absolute;bottom:7%;left:0;right:0;text-align:center;color:#e5b878;font:clamp(18px,3vw,34px) C}
-.cineFlap{clip-path:polygon(0 0,100% 0,50% 54%);transform-origin:50% 0%;background-color:#6c172b}
+.cineFlap{clip-path:polygon(0 0,100% 0,50% 54%);transform-origin:50% 0%;background-color:#15396e}
 .cineFlap:before{inset:3% 5% 48%;border:1px solid #d7ab72a6;clip-path:polygon(0 0,100% 0,50% 100%)}
-.cineSeal{position:absolute;left:36%;top:39%;width:28%;aspect-ratio:1;filter:drop-shadow(2px 7px 6px #210813aa);transform-style:preserve-3d}
+.cineSeal{position:absolute;left:36%;top:39%;width:28%;aspect-ratio:1;filter:drop-shadow(2px 7px 6px #071222aa);transform-style:preserve-3d}
 .cineSeal img{width:100%;display:block}
-.cineCard{inset:4.5%;background:#fff6e5 url(grain.svg);color:#651b2b;box-shadow:1px 2px 0 #c99965,4px 8px 19px #2d071266;container-type:inline-size}
+.cineCard{inset:4.5%;background:#fff6e5 url(grain.svg);color:#193867;box-shadow:1px 2px 0 #c99965,4px 8px 19px #06162e66;container-type:inline-size}
 .cineCardFrame{position:absolute;inset:3%;border:1px solid #b88542;outline:1px solid #b8854280;outline-offset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6cqw;overflow:hidden}
 .cineCrown{position:absolute;inset:0;background:url(engraving.svg) center 12%/100% auto no-repeat;opacity:.35;pointer-events:none}
 .cineOrnament{width:12cqw;height:12cqw;position:relative;color:#9a692c}
@@ -40,7 +40,7 @@
 .cineFoot{font-size:3.2cqw;color:#94632b}
 .cineOrbit{position:absolute;left:50%;top:50%;width:min(48vw,75svh,680px);aspect-ratio:1;border:1px solid #dfb27b45;border-radius:50%;transform:translate(-50%,-50%) rotateX(65deg) rotate(-15deg);pointer-events:none}
 .orbitTwo{width:min(54vw,83svh,760px);border-style:dashed;opacity:.5}
-.cineGround{position:absolute;left:50%;top:85%;width:75%;height:8%;border-radius:50%;background:#1b0610;filter:blur(24px);opacity:.8;transform:translateX(-50%)}
+.cineGround{position:absolute;left:50%;top:85%;width:75%;height:8%;border-radius:50%;background:#050e1c;filter:blur(24px);opacity:.8;transform:translateX(-50%)}
 .cineProgress{position:absolute;z-index:4;bottom:0;left:0;right:0;height:2px;background:#dbab6d30}
 .cineProgress span{display:block;height:100%;background:#edc286;transform:scaleX(var(--cine-progress,0));transform-origin:left}
 :lang(ta) .cineCaption h2{font:normal clamp(27px,3.5vw,48px)/1.4 T,sans-serif;letter-spacing:0}
@@ -86,9 +86,9 @@
 /* Fine foil lines on the folded paper, with a restrained studio texture. */
 .cineAtmos{background:radial-gradient(ellipse at var(--glow-x,70%) var(--glow-y,40%),#f5b76d25,transparent 37%);opacity:1;z-index:0}
 .cineAtmos:after{content:'';position:absolute;inset:0;background:url(grain.svg);opacity:.035;mix-blend-mode:soft-light}
-.cineBack,.cinePocket,.cineFlap{background-image:linear-gradient(130deg,#8b3044,#63182d 43%,#420e20 80%,#71223a);background-blend-mode:normal}
-.cinePocket{background-image:linear-gradient(145deg,#80253a,#5a1329 46%,#6c1a31 76%,#4a1023);border:0}
-.cineFlap{background-image:linear-gradient(154deg,#a63a50,#7d2139 42%,#57132b 90%);backface-visibility:visible;-webkit-backface-visibility:visible}
+.cineBack,.cinePocket,.cineFlap{background-image:linear-gradient(130deg,#2e548d,#163665 43%,#0d2343 80%,#204173);background-blend-mode:normal}
+.cinePocket{background-image:linear-gradient(145deg,#234982,#112f5c 46%,#183a6e 76%,#0f274b);border:0}
+.cineFlap{background-image:linear-gradient(154deg,#3765a9,#1f457f 42%,#112e59 90%);backface-visibility:visible;-webkit-backface-visibility:visible}
 .cinePocket:before,.cinePocket:after,.cineFlap:before{display:none}
 .cinePocket svg,.cineFlap svg{width:100%;height:100%;display:block;overflow:hidden}
 .cineCard{background:#fff6e5}

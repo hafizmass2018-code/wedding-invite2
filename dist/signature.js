@@ -17,8 +17,8 @@ async function compose(){
  const ctx=page.getContext('2d')
  ctx.save()
  ctx.translate(0,1600);ctx.rotate(-Math.PI/2);ctx.drawImage(photo,0,0,1600,1200);ctx.restore()
- const wine='#591329',gold='#98652f'
- ctx.shadowColor='#3b120d57';ctx.shadowOffsetY=18;ctx.shadowBlur=55
+ const wine='#112f5b',gold='#98652f'
+ ctx.shadowColor='#0c1f3c57';ctx.shadowOffsetY=18;ctx.shadowBlur=55
  ctx.fillStyle='#fff8ecef';ctx.fillRect(123,146,954,1308)
  ctx.shadowColor='transparent';ctx.strokeStyle=gold
  for(const inset of [12,21]){ctx.lineWidth=inset===12?3:1;ctx.strokeRect(123+inset,146+inset,954-inset*2,1308-inset*2)}

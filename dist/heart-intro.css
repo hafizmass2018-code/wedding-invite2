@@ -15,7 +15,7 @@ html.intro-active:not(.intro-opening) .topControls { visibility: hidden; }
   overflow: hidden;
   padding: max(22px, env(safe-area-inset-top)) 18px max(54px, env(safe-area-inset-bottom));
   background: transparent;
-  color: #681a31;
+  color: #18396a;
   opacity: 1;
   transition: opacity .55s ease;
 }

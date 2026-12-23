@@ -145,7 +145,7 @@ function paint(el,i){
  ctx.fillStyle=g;ctx.fillRect(0,0,700,450)
  ctx.fillStyle=ctx.createPattern(foil,'repeat');ctx.fillRect(0,0,700,450)
  ctx.strokeStyle='#815b25';ctx.lineWidth=1.5;ctx.strokeRect(15,15,670,420);ctx.strokeRect(23,23,654,404)
- ctx.fillStyle='#5f1724';ctx.textAlign='center';ctx.font='44px C';ctx.fillText('✦',350,141)
+ ctx.fillStyle='#153361';ctx.textAlign='center';ctx.font='44px C';ctx.fillText('✦',350,141)
  ctx.font=lang?'42px T':'66px C';ctx.fillText(t('scratch'),350,244,622)
  ctx.font=lang?'27px T':'26px Arial';ctx.fillText(t(i?'day':'names'),350,327)
  ctx.globalCompositeOperation='destination-out';ctx.lineWidth=98;ctx.lineCap='round'
@@ -271,7 +271,7 @@ async function makeGift(){
  const c=document.createElement('canvas');c.width=1080;c.height=1440
  const g=c.getContext('2d'),gold='#e9c689',cream='#fff7dd'
  const bg=g.createRadialGradient(540,460,0,540,640,925)
- bg.addColorStop(0,'#851d34');bg.addColorStop(1,'#330b17')
+ bg.addColorStop(0,'#1a4688');bg.addColorStop(1,'#0a1b34')
  g.fillStyle=bg;g.fillRect(0,0,1080,1440)
  g.strokeStyle=gold
  for(const d of [32,44])g.strokeRect(d,d,1080-2*d,1440-2*d)

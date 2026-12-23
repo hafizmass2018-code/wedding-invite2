@@ -27,7 +27,7 @@
   padding: clamp(9px, 2vw, 18px);
   border: 1px solid #c79b5b;
   background: linear-gradient(135deg, #f9e7bd, #9c642e 24%, #f5d594 48%, #845328 76%, #e7bd7c);
-  box-shadow: 0 4px 0 #784924, 0 7px 0 #b68242, 0 20px 38px #200714a6;
+  box-shadow: 0 4px 0 #784924, 0 7px 0 #b68242, 0 20px 38px #061121a6;
   transform: translateZ(0);
 }
 .portraitFrame::after {

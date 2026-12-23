@@ -11,26 +11,26 @@
 .clockUnit+.clockUnit:before,.clockUnit+.clockUnit:after{content:"";position:absolute;top:4.2cqw;left:-1.65cqw;width:.7cqw;height:.7cqw;background:#ecc784;border-radius:100%}
 .clockUnit+.clockUnit:after{top:7.4cqw}
 .places{display:flex;gap:.54cqw}
-.clockDigit{position:relative;width:8.35cqw;height:12.3cqw;perspective:42cqw;border-radius:1.1cqw;box-shadow:0 1.2cqw 2cqw #18040d73,0 .35cqw #210712,0 0 0 1px #d5975b80;background:#210712}
+.clockDigit{position:relative;width:8.35cqw;height:12.3cqw;perspective:42cqw;border-radius:1.1cqw;box-shadow:0 1.2cqw 2cqw #040c1873,0 .35cqw #061122,0 0 0 1px #d5975b80;background:#061122}
 .leaf{position:absolute;left:0;width:100%;height:50%;overflow:hidden;color:#ffdfa1;backface-visibility:hidden}
-.leaf span{position:absolute;display:grid;place-items:center;width:100%;height:200%;font:500 9.1cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #160309}
-.leaf.upper{top:0;transform-origin:bottom;background:linear-gradient(#782d3e,#481321);border-radius:1.1cqw 1.1cqw 0 0;box-shadow:inset 0 1px #f6c48969}
-.leaf.lower{bottom:0;transform-origin:top;background:linear-gradient(#36121e,#5d2030);border-radius:0 0 1.1cqw 1.1cqw;box-shadow:inset 0 -1px #da975970}
+.leaf span{position:absolute;display:grid;place-items:center;width:100%;height:200%;font:500 9.1cqw/1 Arial,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 1px 3px #030b16}
+.leaf.upper{top:0;transform-origin:bottom;background:linear-gradient(#2b4b7a,#122849);border-radius:1.1cqw 1.1cqw 0 0;box-shadow:inset 0 1px #f6c48969}
+.leaf.lower{bottom:0;transform-origin:top;background:linear-gradient(#112037,#1e385f);border-radius:0 0 1.1cqw 1.1cqw;box-shadow:inset 0 -1px #da975970}
 .upper span{top:0}.lower span{bottom:0}
-.clockDigit:after{position:absolute;top:calc(50% - .6px);left:0;right:0;height:1.2px;content:"";background:#22070ed9;z-index:4}
+.clockDigit:after{position:absolute;top:calc(50% - .6px);left:0;right:0;height:1.2px;content:"";background:#061223d9;z-index:4}
 .movingTop,.movingBottom{z-index:2}
 .unitLabel{display:block;font:10px/1.6 Arial,T;letter-spacing:.14em;color:#efd49e;text-transform:uppercase;margin-top:2.5cqw}
 .unitLabel:lang(ta){letter-spacing:0}
 .timepiece .target{white-space:pre-line;color:#f1dcc6;font:15px/1.8 Arial,T;margin:30px auto 10px;max-width:94%;text-wrap:balance}
 .timepiece:lang(ta) .target{font:14px/1.8 T}
 .expandClock{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border:1px solid #d8ac6869;border-radius:50px;font:13px Arial,T;color:#ffe8ab;margin:14px auto}
-.expandClock:hover,#closeClock:hover{background:#ffe4b0;color:#541222}
+.expandClock:hover,#closeClock:hover{background:#ffe4b0;color:#102c56}
 .expandClock svg{width:18px;height:18px}
 .clockActions:after{content:"";display:block;margin:52px auto 0;width:65%;height:1px;background:linear-gradient(90deg,transparent,#c08c50,transparent)}
 body:has(#clockDialog[open]){overflow:hidden}
-#clockDialog{color:#f6d596;background:radial-gradient(ellipse at 50% 42%,#78273a,#380e1c 70%);width:100vw;height:100dvh;max-width:none;max-height:none;border:none;margin:0;padding:0;outline:1px solid #e9ba7970;outline-offset:-12px}
+#clockDialog{color:#f6d596;background:radial-gradient(ellipse at 50% 42%,#25477a,#0d1f39 70%);width:100vw;height:100dvh;max-width:none;max-height:none;border:none;margin:0;padding:0;outline:1px solid #e9ba7970;outline-offset:-12px}
 #clockDialog[open]{display:grid;place-items:center}
-#clockDialog::backdrop{background:#320d1a}
+#clockDialog::backdrop{background:#0c1c33}
 #closeClock{position:fixed;right:24px;top:24px;z-index:1;border:1px solid #ecb46f77;border-radius:50%;height:43px;width:43px;font:26px Arial}
 #wideFace{width:min(89vw,960px);padding:72px 0 40px;animation:appear .55s both}
 .clockNames{font:clamp(32px,6cqw,60px) S;color:#ffdda7;margin:32px auto 0}

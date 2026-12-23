@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join(''),svg=(box,content,cl='')=>`<svg class="${cl}" viewBox="0 0 ${box}">${content}</svg>`,use=(id,x,y,s=1,r=0)=>`<use href="#${id}" transform="translate(${x} ${y}) rotate(${r}) scale(${s})"/>`
 const sides=body=>body+'<g transform="translate(500 0) scale(-1 1)">'+body+'</g>'
 const gold='url(#gold)',defs=`<svg style="position:absolute;width:0;height:0"><defs>
-${Object.entries({gold:['a26b22','ffe5a1','bb8b3d','fff0bb','cda353','8e5e1b','fcd992'],topFold:['91293b','76192b','530f20'],green:['74182b','470d1b','640f23'],leaf:['283d26','99a67b','415936'],white:['ae9069','fff1d8','fffef7','e8d9bc'],silk:['cfb78c','ffffef','e4d6b9','fff9ea'],ink:['531121','78192c','500d1c']}).map(([id,colors])=>`<linearGradient id="${id}" x2=".92" y2=".4">${colors.map((v,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="#${v}"/>`).join('')}</linearGradient>`).join('')}
+${Object.entries({gold:['a26b22','ffe5a1','bb8b3d','fff0bb','cda353','8e5e1b','fcd992'],topFold:['265294','173e78','0d2a55'],green:['163c76','0c2448','0d3166'],leaf:['283d26','99a67b','415936'],white:['ae9069','fff1d8','fffef7','e8d9bc'],silk:['cfb78c','ffffef','e4d6b9','fff9ea'],ink:['0f2b55','173f7a','0b2752']}).map(([id,colors])=>`<linearGradient id="${id}" x2=".92" y2=".4">${colors.map((v,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="#${v}"/>`).join('')}</linearGradient>`).join('')}
 <radialGradient id="jewel" cx=".44" cy=".26" r=".7"><stop stop-color="#118459"/><stop offset=".58" stop-color="#034730"/><stop offset="1" stop-color="#001d13"/></radialGradient>
 <radialGradient id="light"><stop stop-color="#fffee3"/><stop offset=".55" stop-color="#ffcd61"/><stop offset="1" stop-color="#ba7020"/></radialGradient>
 <g id="bloom">${many(4,j=>`<g transform="scale(${.74**j}) rotate(${j*27})">${many(9,i=>`<path transform="rotate(${40*i})" d="M0 0Q-38 -53 -14 -62Q1 -76 16 -62Q37 -52 0 0" fill="url(#white)" stroke="#d2b996" stroke-width=".48"/>`)}</g>`)}<circle r="10" fill="${gold}"/>${many(16,i=>`<circle cy="-10" r="2" fill="#c59035" transform="rotate(${i*22.5})"/>`)}</g>
@@ -16,10 +16,10 @@ $('#garden').innerHTML=defs
 const lace=many(16,i=>`<g transform="rotate(${22.5*i})"><path d="M0 0C-6 -33 -48 -57 0 -105C48 -57 6 -33 0 0M0 -24Q-24 -70 0 -90Q24 -70 0 -24M0 -63L-8 -78L0 -101L8 -78Z"/><circle cy="-112" r="2"/></g>`)
 const filigree=`<g stroke="url(#gold)" stroke-width="1.1" fill="none">${lace}</g>`
 const corners=[0,500].map(x=>`<g transform="translate(${x} 680) scale(${x?-1:1} -1)"><path d="M18 151V18H151M25 103V25H103" stroke="${gold}" fill="none"/><g transform="translate(25 25) scale(.72)">${filigree}</g></g>`).join('')
-$('#back').innerHTML=svg('500 680','<rect width="500" height="680" rx="4" fill="#340e18"/>')
+$('#back').innerHTML=svg('500 680','<rect width="500" height="680" rx="4" fill="#0d1d35"/>')
 $('#pocket').innerHTML=svg('500 680',`<defs><clipPath id="cut"><rect x="25" y="25" width="450" height="630"/></clipPath></defs>
 <path d="M0 0L250 350L500 0V680H0Z" fill="url(#green)" stroke="#bc8162"/>
-<path d="M0 680L246 329Q250 323 254 329L500 680" fill="url(#ink)" stroke="#4c0d1d" stroke-width="2"/>
+<path d="M0 680L246 329Q250 323 254 329L500 680" fill="url(#ink)" stroke="#0b264e" stroke-width="2"/>
 <path d="M0 678L250 325L500 678" fill="none" stroke="#dfad7c" opacity=".46"/>
 <g clip-path="url(#cut)">${corners}</g>
 <path d="M18 54V662H482V54" fill="none" stroke="${gold}" opacity=".82"/>
